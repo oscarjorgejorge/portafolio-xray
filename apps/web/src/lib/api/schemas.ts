@@ -59,6 +59,16 @@ export const GenerateXRayResponseSchema = z.object({
   morningstarUrl: z.string(),
   shareableUrl: z.string(),
   holdingsUsingFallback: z.number().int().nonnegative().optional().default(0),
+  fallbackHoldings: z
+    .array(
+      z.object({
+        morningstarId: z.string(),
+        isin: z.string().nullable().optional(),
+        name: z.string().nullable().optional(),
+      }),
+    )
+    .optional()
+    .default([]),
   holdingsUsingRelatedShareClass: z
     .number()
     .int()
@@ -76,3 +86,5 @@ export type Asset = z.infer<typeof AssetSchema>;
 export type AlternativeAsset = z.infer<typeof AlternativeAssetSchema>;
 export type ResolveAssetResponse = z.infer<typeof ResolveAssetResponseSchema>;
 export type GenerateXRayResponse = z.infer<typeof GenerateXRayResponseSchema>;
+export type XRayFallbackHolding =
+  GenerateXRayResponse['fallbackHoldings'][number];

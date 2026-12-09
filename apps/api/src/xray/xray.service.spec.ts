@@ -431,6 +431,13 @@ describe('XRayService', () => {
         expect(repository.tryAssignShareClassId).not.toHaveBeenCalled();
         expect(result.morningstarUrl).toContain('0P000168OI');
         expect(result.holdingsUsingFallback).toBe(1);
+        expect(result.fallbackHoldings).toEqual([
+          {
+            morningstarId: '0P000168OI',
+            isin: 'IE00B4L5Y983',
+            name: 'Renta 4 Multigestión Numantia Patrimonio Global FI',
+          },
+        ]);
         expect(result.shareableUrl).toContain('0P000168OI');
       });
 

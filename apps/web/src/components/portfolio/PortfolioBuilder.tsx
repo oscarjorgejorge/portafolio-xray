@@ -122,6 +122,7 @@ export const PortfolioBuilder: React.FC<PortfolioBuilderProps> = ({
     isDirty,
     generateError,
     holdingsUsingFallback,
+    fallbackHoldings,
     holdingsUsingRelatedShareClass,
     setAllocationMode,
     handleCurrencyChange,
@@ -313,6 +314,7 @@ export const PortfolioBuilder: React.FC<PortfolioBuilderProps> = ({
                 className="mt-4"
                 unsupportedCount={countInstantXrayUnsupportedHoldings(assets)}
                 holdingsUsingFallback={holdingsUsingFallback}
+                fallbackHoldings={fallbackHoldings}
                 holdingsUsingRelatedShareClass={holdingsUsingRelatedShareClass}
               />
             )}
