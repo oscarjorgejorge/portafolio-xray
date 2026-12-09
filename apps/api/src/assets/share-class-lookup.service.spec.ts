@@ -169,6 +169,50 @@ describe('ShareClassLookupService', () => {
     ).toBe('F000014W7F');
   });
 
+  it('should retry with the 0P ID when the ISIN search has no F ID', async () => {
+    screener.search.mockImplementation(async (term: string) =>
+      term === '0P0001FJJ3'
+        ? [
+            {
+              morningstarId: '0P0001FJJ3',
+              shareClassId: 'F00000ZZZ1',
+              isin: 'LU0278470058',
+              title: 'BGF Emerging Markets Local Currency Bond A2',
+              url: 'https://global.morningstar.com/en-eu/investments/funds/0P0001FJJ3/quote',
+              domain: 'lt.morningstar.com',
+              assetType: MS_ASSET_TYPES.FUND,
+            },
+          ]
+        : [],
+    );
+
+    const identity = await service.lookupIdentityFromScreener({
+      morningstarId: '0P0001FJJ3',
+      isin: 'LU0278470058',
+      name: 'BGF Emerging Markets Local Currency Bond A2',
+    });
+
+    expect(screener.search).toHaveBeenNthCalledWith(1, 'LU0278470058');
+    expect(screener.search).toHaveBeenNthCalledWith(2, '0P0001FJJ3');
+    expect(identity.shareClassId).toBe('F00000ZZZ1');
+  });
+
+  it('should keep the ISIN when no screener term yields an F ID', async () => {
+    screener.search.mockResolvedValue([]);
+
+    const identity = await service.lookupIdentityFromScreener({
+      morningstarId: '0P0001FJJ3',
+      isin: 'LU0278470058',
+    });
+
+    expect(screener.search).toHaveBeenCalledTimes(2);
+    expect(identity).toEqual({
+      shareClassId: null,
+      proxyShareClassId: null,
+      isin: 'LU0278470058',
+    });
+  });
+
   it('should fall back to quote pages when the screener has no F ID', async () => {
     screener.search.mockResolvedValue([]);
     httpClient.get.mockResolvedValue({

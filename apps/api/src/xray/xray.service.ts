@@ -28,6 +28,8 @@ import { createContextLogger } from '../common/logger';
 const SCREENER_REMAP_CONCURRENCY = 4;
 
 type XRayHolding = {
+  /** Morningstar ID the client sent */
+  requestedId: string;
   tokenId: string;
   weight: number;
   /** Instant X-Ray short-format typeid (FO / ST) */
@@ -73,9 +75,14 @@ export class XRayService implements IXRayService {
     const startedAt = Date.now();
     const holdings = await this.resolveXRayHoldings(dto.assets);
     await this.fillMissingShareClassIds(holdings);
-    const holdingsUsingFallback = holdings.filter(
-      (holding) => holding.usedFallback,
-    ).length;
+    const fallbackHoldings = holdings
+      .filter((holding) => holding.usedFallback)
+      .map((holding) => ({
+        morningstarId: holding.requestedId,
+        isin: holding.lookup?.isin ?? null,
+        name: holding.lookup?.name ?? null,
+      }));
+    const holdingsUsingFallback = fallbackHoldings.length;
     const holdingsUsingRelatedShareClass = holdings.filter(
       (holding) => holding.usedRelatedShareClass,
     ).length;
@@ -84,6 +91,11 @@ export class XRayService implements IXRayService {
     this.logger.log(
       `[XRAY] Generated URL for ${holdings.length} holdings in ${durationMs}ms ` +
         `(${holdingsUsingFallback} using 0P fallback` +
+        (holdingsUsingFallback > 0
+          ? ` [${fallbackHoldings
+              .map((holding) => holding.isin ?? holding.morningstarId)
+              .join(', ')}]`
+          : '') +
         (holdingsUsingRelatedShareClass > 0
           ? `, ${holdingsUsingRelatedShareClass} using related-class F`
           : '') +
@@ -99,6 +111,7 @@ export class XRayService implements IXRayService {
       ),
       shareableUrl: this.formatShareableUrl(holdings, currencyId),
       holdingsUsingFallback,
+      fallbackHoldings,
       holdingsUsingRelatedShareClass,
     };
   }
@@ -147,6 +160,7 @@ export class XRayService implements IXRayService {
         siblingMap,
       );
       return {
+        requestedId: asset.morningstarId,
         tokenId,
         weight: asset.weight,
         typeId: getMorningstarTypeId(dbAsset?.type ?? null),

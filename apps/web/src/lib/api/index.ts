@@ -67,4 +67,5 @@ export {
   type AlternativeAsset,
   type ResolveAssetResponse,
   type GenerateXRayResponse,
+  type XRayFallbackHolding,
 } from './schemas';

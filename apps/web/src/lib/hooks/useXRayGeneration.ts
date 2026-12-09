@@ -13,6 +13,9 @@ import {
 import { useShareableUrl } from './useShareableUrl';
 import { VALIDATION } from '@/lib/constants';
 import { captureException } from '@/lib/services/errorReporting';
+import type { XRayFallbackHolding } from '@/lib/api/schemas';
+
+const NO_FALLBACK_HOLDINGS: XRayFallbackHolding[] = [];
 
 interface UseXRayGenerationOptions {
   assets: PortfolioAsset[];
@@ -33,6 +36,8 @@ interface UseXRayGenerationReturn {
   morningstarUrl: string | null;
   /** Holdings that still used a 0P token because the F ID is not cached yet */
   holdingsUsingFallback: number;
+  /** The holdings counted in holdingsUsingFallback (name / ISIN) */
+  fallbackHoldings: XRayFallbackHolding[];
   /** Holdings that use a sibling Instant X-Ray F ID (related share class) */
   holdingsUsingRelatedShareClass: number;
   /** Whether the URL was recently copied */
@@ -143,6 +148,8 @@ export function useXRayGeneration({
     fullShareableUrl,
     morningstarUrl,
     holdingsUsingFallback: generateMutation.data?.holdingsUsingFallback ?? 0,
+    fallbackHoldings:
+      generateMutation.data?.fallbackHoldings ?? NO_FALLBACK_HOLDINGS,
     holdingsUsingRelatedShareClass:
       generateMutation.data?.holdingsUsingRelatedShareClass ?? 0,
     copied,

@@ -53,6 +53,51 @@ describe('XRayGenerateHints', () => {
     ).toBeInTheDocument();
   });
 
+  it('names the unmapped funds when the API lists them', () => {
+    render(
+      <XRayGenerateHints
+        unsupportedCount={0}
+        holdingsUsingFallback={1}
+        fallbackHoldings={[
+          {
+            morningstarId: '0P0001FJJ3',
+            isin: 'LU0278470058',
+            name: 'BGF Emerging Markets Local Currency Bond A2',
+          },
+        ]}
+      />,
+    );
+
+    expect(
+      screen.getByText(/1 fund could not be mapped to instant x-ray/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'BGF Emerging Markets Local Currency Bond A2 (LU0278470058)',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('counts per holding, leaving pension plans to their own warning', () => {
+    render(
+      <XRayGenerateHints
+        unsupportedCount={2}
+        holdingsUsingFallback={2}
+        fallbackHoldings={[
+          { morningstarId: '0P0000AAAA', isin: null, name: 'Plan de Pensiones X PP' },
+          { morningstarId: '0P0001FJJ3', isin: 'LU0278470058', name: null },
+        ]}
+      />,
+    );
+
+    // The old count (2 - 2 = 0) hid the real fund; per holding it shows.
+    expect(
+      screen.getByText(/1 fund could not be mapped to instant x-ray/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText('LU0278470058')).toBeInTheDocument();
+    expect(screen.queryByText(/Plan de Pensiones/)).not.toBeInTheDocument();
+  });
+
   it('renders nothing when there is nothing to report', () => {
     const { container } = render(
       <XRayGenerateHints unsupportedCount={0} holdingsUsingFallback={0} />,
