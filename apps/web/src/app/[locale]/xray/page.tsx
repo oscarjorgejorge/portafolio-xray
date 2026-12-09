@@ -163,6 +163,7 @@ function XRayPageContent() {
           holdingsUsingFallback={
             generateMutation.data?.holdingsUsingFallback ?? 0
           }
+          fallbackHoldings={generateMutation.data?.fallbackHoldings}
           holdingsUsingRelatedShareClass={
             generateMutation.data?.holdingsUsingRelatedShareClass ?? 0
           }

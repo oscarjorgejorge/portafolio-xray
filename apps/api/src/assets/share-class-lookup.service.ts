@@ -110,6 +110,9 @@ export class ShareClassLookupService {
     isin?: string;
   }> {
     const terms = this.screenerTerms(asset);
+    // An ISIN alone is not a hit: the verified picker echoes the expected ISIN
+    // even with no rows, so stopping there would never try the 0P term.
+    let isin: string | undefined;
     for (const term of terms) {
       try {
         const results = await this.screener.search(term);
@@ -118,29 +121,31 @@ export class ShareClassLookupService {
           performanceId: asset.morningstarId,
           name: asset.name,
         });
-        if (
-          identity.shareClassId ||
-          identity.proxyShareClassId ||
-          identity.isin
-        ) {
-          if (identity.shareClassId) {
-            this.logger.log(
-              `[SHARE-CLASS] Share-class ID from Instant X-Ray screener ${term}: ${identity.shareClassId}`,
-            );
-          } else if (identity.proxyShareClassId) {
-            this.logger.log(
-              `[SHARE-CLASS] Related-class F ID from Instant X-Ray screener ${term}: ${identity.proxyShareClassId} (URL only; not verified for this ISIN)`,
-            );
-          }
+        if (identity.shareClassId) {
+          this.logger.log(
+            `[SHARE-CLASS] Share-class ID from Instant X-Ray screener ${term}: ${identity.shareClassId}`,
+          );
           return identity;
         }
+        if (identity.proxyShareClassId) {
+          this.logger.log(
+            `[SHARE-CLASS] Related-class F ID from Instant X-Ray screener ${term}: ${identity.proxyShareClassId} (URL only; not verified for this ISIN)`,
+          );
+          return identity;
+        }
+        isin ??= identity.isin;
       } catch (error) {
         this.logger.warn(
           `[SHARE-CLASS] Screener lookup failed for ${term}: ${error}`,
         );
       }
     }
-    return { shareClassId: null, proxyShareClassId: null };
+    this.logger.log(
+      `[SHARE-CLASS] No Instant X-Ray F ID in screener for ${asset.morningstarId}` +
+        (asset.isin ? ` (${asset.isin})` : '') +
+        ` after terms: ${terms.join(', ')}`,
+    );
+    return { shareClassId: null, proxyShareClassId: null, isin };
   }
 
   private screenerTerms(asset: {

@@ -5,6 +5,7 @@ import type { PortfolioAsset, AllocationMode, Asset, AssetType } from '@/types';
 import { useAssetManagement } from './useAssetManagement';
 import { usePortfolioValidation } from './usePortfolioValidation';
 import { useXRayGeneration } from './useXRayGeneration';
+import type { XRayFallbackHolding } from '@/lib/api/schemas';
 import {
   DEFAULT_REPORT_CURRENCY,
   toReportCurrency,
@@ -71,6 +72,7 @@ interface UsePortfolioBuilderReturn {
   isGenerating: boolean;
   generateError: Error | null;
   holdingsUsingFallback: number;
+  fallbackHoldings: XRayFallbackHolding[];
   holdingsUsingRelatedShareClass: number;
   isDirty: boolean;
 
@@ -440,6 +442,7 @@ export function usePortfolioBuilder({
     isGenerating: xrayGeneration.isGenerating,
     generateError: xrayGeneration.generateError,
     holdingsUsingFallback: xrayGeneration.holdingsUsingFallback,
+    fallbackHoldings: xrayGeneration.fallbackHoldings,
     holdingsUsingRelatedShareClass:
       xrayGeneration.holdingsUsingRelatedShareClass,
     isDirty,
