@@ -142,6 +142,12 @@ export const AssetAlternatives: React.FC<AssetAlternativesProps> = ({
     : t('multipleMatches', { identifier });
 
   const identifierType = classifyIdentifier(identifier);
+  // The confirm call pins the searched ISIN onto an alternative that has none,
+  // so a sibling class (e.g. another currency) can end up stored under it.
+  const searchedIsin =
+    identifierType === IdentifierType.ISIN
+      ? identifier.trim().toUpperCase()
+      : undefined;
   const showNameSearchTip =
     identifierType === IdentifierType.FREE_TEXT ||
     identifierType === IdentifierType.TICKER;
@@ -168,6 +174,13 @@ export const AssetAlternatives: React.FC<AssetAlternativesProps> = ({
           const kind = listingKind(alt.name);
           const place = listingPlace(alt.isin, alt.exchange, locale);
           const badge = place || alt.market;
+          const altIsin = alt.isin?.trim().toUpperCase();
+          let isinWarning: string | null = null;
+          if (searchedIsin && !altIsin) {
+            isinWarning = t('isinUnverified', { isin: searchedIsin });
+          } else if (searchedIsin && altIsin && altIsin !== searchedIsin) {
+            isinWarning = t('isinMismatch', { isin: searchedIsin, altIsin });
+          }
 
           return (
             <div
@@ -197,6 +210,27 @@ export const AssetAlternatives: React.FC<AssetAlternativesProps> = ({
                   )}
                   {alt.isin && (
                     <p className="text-sm text-slate-500">ISIN: {alt.isin}</p>
+                  )}
+                  {isinWarning && (
+                    <p
+                      role="note"
+                      className="mt-2 rounded border border-amber-200 bg-amber-50 px-2 py-1 text-sm text-amber-900"
+                    >
+                      {isinWarning}
+                      {alt.url && (
+                        <>
+                          {' '}
+                          <a
+                            href={alt.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline"
+                          >
+                            {t('checkOnMorningstar')}
+                          </a>
+                        </>
+                      )}
+                    </p>
                   )}
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">

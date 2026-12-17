@@ -145,6 +145,14 @@ export const ManualAssetInput: React.FC<ManualAssetInputProps> = ({
             <option value="ETC" className="text-slate-900">ETC</option>
           </select>
         </div>
+        {classifyIdentifier(identifier) === IdentifierType.ISIN && (
+          <p
+            role="note"
+            className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+          >
+            {t('isinUnverified', { isin: identifier.trim().toUpperCase() })}
+          </p>
+        )}
         <div className="flex gap-2 justify-end">
           <Button type="button" variant="secondary" onClick={onCancel}>
             {tCommon('cancel')}

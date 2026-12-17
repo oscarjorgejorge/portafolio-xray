@@ -12,7 +12,7 @@ describe('XRayGenerateHints', () => {
       screen.getByText(/not compatible with instant x-ray/i),
     ).toBeInTheDocument();
     expect(
-      screen.queryByText(/could not be mapped to instant x-ray/i),
+      screen.queryByText(/sent with an alternative identifier/i),
     ).not.toBeInTheDocument();
   });
 
@@ -22,7 +22,7 @@ describe('XRayGenerateHints', () => {
     );
 
     expect(
-      screen.getByText(/2 funds could not be mapped to instant x-ray/i),
+      screen.getByText(/2 funds were sent with an alternative identifier/i),
     ).toBeInTheDocument();
   });
 
@@ -49,7 +49,7 @@ describe('XRayGenerateHints', () => {
       screen.getByText(/not compatible with instant x-ray/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/1 fund could not be mapped to instant x-ray/i),
+      screen.getByText(/1 fund was sent with an alternative identifier/i),
     ).toBeInTheDocument();
   });
 
@@ -69,7 +69,7 @@ describe('XRayGenerateHints', () => {
     );
 
     expect(
-      screen.getByText(/1 fund could not be mapped to instant x-ray/i),
+      screen.getByText(/1 fund was sent with an alternative identifier/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -92,7 +92,7 @@ describe('XRayGenerateHints', () => {
 
     // The old count (2 - 2 = 0) hid the real fund; per holding it shows.
     expect(
-      screen.getByText(/1 fund could not be mapped to instant x-ray/i),
+      screen.getByText(/1 fund was sent with an alternative identifier/i),
     ).toBeInTheDocument();
     expect(screen.getByText('LU0278470058')).toBeInTheDocument();
     expect(screen.queryByText(/Plan de Pensiones/)).not.toBeInTheDocument();
