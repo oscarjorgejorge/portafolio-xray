@@ -27,7 +27,7 @@
     "unexpectedError": "An unexpected error occurred",
     "timeout": "The request took too long. Please try again.",
     "unsupportedHint": "{count, plural, one {# holding is not compatible with Instant X-Ray (pension plan, EPSV or FIL). It is not recommended; the report will omit it.} other {# holdings are not compatible with Instant X-Ray (pension plans, EPSV or FIL). They are not recommended; the report will omit them.}}",
-    "unmappedHint": "{count, plural, one {# fund could not be mapped to Instant X-Ray.} other {# funds could not be mapped to Instant X-Ray.}}",
+    "unmappedHint": "{count, plural, one {# fund was sent with an alternative identifier; check that it appears in the report:} other {# funds were sent with an alternative identifier; check that they appear in the report:}}",
     "relatedShareClassHint": "{count, plural, one {# fund has no Instant X-Ray ID for its exact share class; a related class (e.g. another currency) is used in the report.} other {# funds have no Instant X-Ray ID for their exact share class; a related class (e.g. another currency) is used in the report.}}",
     "noPortfolioData": "No portfolio data found in URL.",
     "backToBuilder": "Back to Portfolio Builder",
@@ -50,7 +50,7 @@
     "successToast": "X-Ray generated successfully!",
     "generateTimeout": "The request took too long. Please try again.",
     "unsupportedHint": "{count, plural, one {# holding is not compatible with Instant X-Ray (pension plan, EPSV or FIL). It is not recommended; the report will omit it.} other {# holdings are not compatible with Instant X-Ray (pension plans, EPSV or FIL). They are not recommended; the report will omit them.}}",
-    "unmappedHint": "{count, plural, one {# fund could not be mapped to Instant X-Ray.} other {# funds could not be mapped to Instant X-Ray.}}",
+    "unmappedHint": "{count, plural, one {# fund was sent with an alternative identifier; check that it appears in the report:} other {# funds were sent with an alternative identifier; check that they appear in the report:}}",
     "relatedShareClassHint": "{count, plural, one {# fund has no Instant X-Ray ID for its exact share class; a related class (e.g. another currency) is used in the report.} other {# funds have no Instant X-Ray ID for their exact share class; a related class (e.g. another currency) is used in the report.}}",
     "xrayIssueHint": "If the X-Ray is incomplete or missing assets, write through the <contactLink>contact form</contactLink> with the missing assets and their ISINs so we can correct them manually."
   },
@@ -125,7 +125,8 @@
     "assetNamePlaceholder": "e.g., iShares Core MSCI World UCITS ETF",
     "morningstarUrl": "Morningstar URL",
     "morningstarUrlPlaceholder": "https://global.morningstar.com/...",
-    "assetType": "Asset Type"
+    "assetType": "Asset Type",
+    "isinUnverified": "Check that the Morningstar page shows ISIN {isin}. If it is another class of the fund (e.g. another currency), the report will use that class."
   },
   "alternatives": {
     "singleMatch": "Match found for \"{identifier}\"",
@@ -140,7 +141,10 @@
     "listingCdr": "CDR: a Canadian receipt ({place}), often hedged into Canadian dollars.",
     "listingCedear": "Cedear: a certificate listed in {place}. It is not the Madrid share.",
     "listingGdr": "GDR: an international receipt listed in {place}.",
-    "listingOther": "Another listing in {place}."
+    "listingOther": "Another listing in {place}.",
+    "isinMismatch": "Note: this share class has ISIN {altIsin}, not the {isin} you searched for. It may be another currency or class of the same fund.",
+    "isinUnverified": "We could not check that this ID matches ISIN {isin}. Open it on Morningstar and verify the ISIN before selecting it; if it is another class (e.g. another currency), the report will use that class.",
+    "checkOnMorningstar": "Check on Morningstar"
   },
   "editableIsin": {
     "manual": "(manual)",

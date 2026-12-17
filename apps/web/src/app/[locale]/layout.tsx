@@ -27,9 +27,9 @@ interface LocaleLayoutProps {
   params: Promise<{ locale: string }>;
 }
 
-// Only /es and /en exist; any other first segment is a 404.
-export const dynamicParams = false;
-
+// Only /es and /en exist; any other first segment is a 404 (checked in the
+// layout body with notFound()). Do not set dynamicParams = false here: child
+// segments inherit it, and /explore/[id] would then 404 for every portfolio id.
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
