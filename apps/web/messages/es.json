@@ -27,7 +27,7 @@
     "unexpectedError": "Ocurrió un error inesperado",
     "timeout": "La petición tardó demasiado. Vuelve a intentarlo.",
     "unsupportedHint": "{count, plural, one {# posición no es compatible con Instant X-Ray (plan de pensiones, EPSV o FIL). No está recomendada; el informe la omitirá.} other {# posiciones no son compatibles con Instant X-Ray (planes de pensiones, EPSV o FIL). No están recomendadas; el informe las omitirá.}}",
-    "unmappedHint": "{count, plural, one {# fondo no se ha podido mapear a Instant X-Ray.} other {# fondos no se han podido mapear a Instant X-Ray.}}",
+    "unmappedHint": "{count, plural, one {# fondo se ha enviado con un identificador alternativo; revisa que aparezca en el informe:} other {# fondos se han enviado con un identificador alternativo; revisa que aparezcan en el informe:}}",
     "relatedShareClassHint": "{count, plural, one {# fondo no tiene ID de Instant X-Ray para su clase exacta; en el informe se usa una clase relacionada (p. ej. otra divisa).} other {# fondos no tienen ID de Instant X-Ray para su clase exacta; en el informe se usa una clase relacionada (p. ej. otra divisa).}}",
     "noPortfolioData": "No se encontraron datos de cartera en la URL.",
     "backToBuilder": "Crea tu cartera",
@@ -50,7 +50,7 @@
     "successToast": "¡X-Ray generado exitosamente!",
     "generateTimeout": "La petición tardó demasiado. Vuelve a intentarlo.",
     "unsupportedHint": "{count, plural, one {# posición no es compatible con Instant X-Ray (plan de pensiones, EPSV o FIL). No está recomendada; el informe la omitirá.} other {# posiciones no son compatibles con Instant X-Ray (planes de pensiones, EPSV o FIL). No están recomendadas; el informe las omitirá.}}",
-    "unmappedHint": "{count, plural, one {# fondo no se ha podido mapear a Instant X-Ray.} other {# fondos no se han podido mapear a Instant X-Ray.}}",
+    "unmappedHint": "{count, plural, one {# fondo se ha enviado con un identificador alternativo; revisa que aparezca en el informe:} other {# fondos se han enviado con un identificador alternativo; revisa que aparezcan en el informe:}}",
     "relatedShareClassHint": "{count, plural, one {# fondo no tiene ID de Instant X-Ray para su clase exacta; en el informe se usa una clase relacionada (p. ej. otra divisa).} other {# fondos no tienen ID de Instant X-Ray para su clase exacta; en el informe se usa una clase relacionada (p. ej. otra divisa).}}",
     "xrayIssueHint": "Si el X-Ray no se genera bien o faltan activos, escríbenos a través del <contactLink>formulario de contacto</contactLink> indicando los que no aparecen y sus ISINs para poder corregirlos manualmente."
   },
@@ -126,7 +126,8 @@
     "assetNamePlaceholder": "ej., iShares Core MSCI World UCITS ETF",
     "morningstarUrl": "URL de Morningstar",
     "morningstarUrlPlaceholder": "https://global.morningstar.com/...",
-    "assetType": "Tipo de Activo"
+    "assetType": "Tipo de Activo",
+    "isinUnverified": "Comprueba que la ficha de Morningstar muestra el ISIN {isin}. Si es otra clase del fondo (por ejemplo, otra divisa), el informe usará esa clase."
   },
   "alternatives": {
     "singleMatch": "Coincidencia encontrada para \"{identifier}\"",
@@ -141,7 +142,10 @@
     "listingCdr": "CDR: recibo canadiense ({place}), a menudo cubierto a dólares canadienses.",
     "listingCedear": "Cedear: certificado que cotiza en {place}. No es la acción de Madrid.",
     "listingGdr": "GDR: recibo internacional que cotiza en {place}.",
-    "listingOther": "Otra cotización en {place}."
+    "listingOther": "Otra cotización en {place}.",
+    "isinMismatch": "Atención: esta clase tiene el ISIN {altIsin}, no el {isin} que buscaste. Puede ser otra divisa o clase del mismo fondo.",
+    "isinUnverified": "No hemos podido comprobar que este ID corresponde al ISIN {isin}. Ábrelo en Morningstar y verifica el ISIN antes de elegirlo; si es otra clase (por ejemplo, otra divisa), el informe usará esa clase.",
+    "checkOnMorningstar": "Comprobar en Morningstar"
   },
   "editableIsin": {
     "manual": "(manual)",
